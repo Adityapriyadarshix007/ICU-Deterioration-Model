@@ -1,0 +1,17 @@
+======================================================================
+PHASE 7c: STATISTICAL COMPARISON
+======================================================================
+n = 5870  |  prevalence = 0.1891
+
+PRIMARY: Tree vs. single CNN-LSTM
+  AUROC   tree=0.8013  dl=0.7746  Δ=+0.0267  [+0.0162, +0.0371]  p=5.63e-07
+  AUPRC   tree=0.5708  dl=0.5384  Δ=+0.0324  [+0.0174, +0.0475]  p=3.13e-05
+  McNemar b=765, c=393, p=3.89e-28
+
+INTERPRETATION:
+  → Tree significantly better on all three tests.
+
+SECONDARY: Tree vs. 5-fold ensemble
+  AUROC   Δ=+0.0174  p=0.0008
+  AUPRC   Δ=+0.0174  p=0.0176
+  McNemar b=663, c=449, p=1.49e-10

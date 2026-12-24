@@ -1,0 +1,84 @@
+======================================================================
+PHASE 7: INTERPRETABILITY AND CLINICAL UTILITY REPORT
+======================================================================
+Feature window: 0-6h
+Outcome: dSOFA >= 2 at 6-18h
+
+TOP 15 FEATURES BY MEAN |SHAP|:
+----------------------------------------------------------------------
+   1. fio2_max                                 0.1881
+   2. gcs_total_delta                          0.1773
+   3. gcs_total_min_missing                    0.1548
+   4. gcs_total_min                            0.1447
+   5. pao2_min                                 0.1228
+   6. respiratory_rate_mean                    0.1191
+   7. glucose_worst_missing                    0.1014
+   8. bun_worst                                0.1010
+   9. platelets_worst_missing                  0.0996
+  10. bun_worst_missing                        0.0952
+  11. creatinine_last                          0.0815
+  12. heart_rate_mean                          0.0763
+  13. admission_SURGICAL SAME DAY ADMISSION    0.0720
+  14. lactate_last                             0.0656
+  15. age                                      0.0585
+
+TOP 10 MASKS BY MEAN |SHAP|:
+----------------------------------------------------------------------
+   1. gcs_total_min_missing                    0.1548
+   2. glucose_worst_missing                    0.1014
+   3. platelets_worst_missing                  0.0996
+   4. bun_worst_missing                        0.0952
+   5. bicarbonate_worst_missing                0.0557
+   6. bilirubin_worst_missing                  0.0317
+   7. heart_rate_slope_missing                 0.0256
+   8. temperature_mean_missing                 0.0254
+   9. pao2_min_missing                         0.0231
+  10. gcs_eyes_slope_missing                   0.0151
+
+THRESHOLD TUNING:
+----------------------------------------------------------------------
+  Target recall: 0.8
+  Selection: max F1 subject to recall >= target
+  Selected threshold: 0.380
+  Threshold source: OOF train predictions (5-fold, same folds as Phase 6) - NO TEST LEAKAGE
+  Test Recall:     0.8252
+  Test Precision:  0.3216
+  Test Specificity:0.5941
+  Test NPV:        0.9358
+  Test F1:         0.4629
+  Test TP/FP/FN/TN: 916/1932/194/2828
+
+BOOTSTRAP 95% CIs (1000 resamples, at selected threshold):
+----------------------------------------------------------------------
+  recall      : 0.8255 [0.8032, 0.8470]
+  precision   : 0.3218 [0.3043, 0.3382]
+  f1          : 0.4630 [0.4428, 0.4811]
+  auroc       : 0.8014 [0.7877, 0.8153]
+  auprc       : 0.5713 [0.5426, 0.5973]
+  specificity : 0.5944 [0.5803, 0.6077]
+  npv         : 0.9360 [0.9271, 0.9442]
+
+REFERENCE METRICS AT THRESHOLD = 0.50:
+----------------------------------------------------------------------
+  recall      : 0.6667
+  auroc       : 0.8013
+  auprc       : 0.5708
+  precision   : 0.3940
+  f1          : 0.4953
+  accuracy    : 0.7431
+  brier       : 0.1670
+
+DECISION CURVE ANALYSIS:
+----------------------------------------------------------------------
+  Max net benefit: 0.1488 at threshold=0.05
+
+CALIBRATION:
+----------------------------------------------------------------------
+  Brier score: 0.1670
+
+NOTE:
+----------------------------------------------------------------------
+  All analyses on held-out test set.
+  SHAP computed on full test set.
+  Imputation fit on train only (no leakage).
+  Threshold selected on OOF train predictions (no leakage).

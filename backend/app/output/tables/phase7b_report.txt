@@ -1,0 +1,86 @@
+======================================================================
+PHASE 7b: CNN-LSTM INTERPRETABILITY REPORT
+======================================================================
+Feature window: 0-6h
+Outcome: dSOFA >= 2 at 6-18h
+
+TOP 15 CHANNELS BY PERMUTATION IMPORTANCE (AUPRC drop):
+----------------------------------------------------------------------
+   1. gcs_total_mask                      +0.0785
+   2. gcs_total                           +0.0417
+   3. spo2_mask                           +0.0180
+   4. lactate_mask                        +0.0141
+   5. pao2_mask                           +0.0135
+   6. heart_rate_mask                     +0.0097
+   7. lactate                             +0.0081
+   8. map                                 +0.0076
+   9. spo2                                +0.0067
+  10. respiratory_rate                    +0.0056
+  11. glucose_mask                        +0.0048
+  12. fio2                                +0.0045
+  13. pao2                                +0.0044
+  14. bilirubin_mask                      +0.0043
+  15. bun_mask                            +0.0039
+
+ATTENTION BY TIMESTEP:
+----------------------------------------------------------------------
+  t= 0 (  0- 30 min): 0.0402
+  t= 1 ( 30- 60 min): 0.0544
+  t= 2 ( 60- 90 min): 0.0756
+  t= 3 ( 90-120 min): 0.0792
+  t= 4 (120-150 min): 0.0773
+  t= 5 (150-180 min): 0.0771
+  t= 6 (180-210 min): 0.0770
+  t= 7 (210-240 min): 0.0791
+  t= 8 (240-270 min): 0.0798
+  t= 9 (270-300 min): 0.0780
+  t=10 (300-330 min): 0.0758
+  t=11 (330-360 min): 0.0739
+  t=12 (360-390 min): 0.0722
+  t=13 (390-420 min): 0.0602
+
+MASK ABLATION:
+----------------------------------------------------------------------
+  full           : AUPRC=0.5384 AUROC=0.7746 Recall=0.6622
+  masks_zeroed   : AUPRC=0.2818 AUROC=0.6403 Recall=0.9973
+
+THRESHOLD TUNING:
+----------------------------------------------------------------------
+  Target recall: 0.8
+  Selected threshold: 0.380
+  Threshold source: OOF train predictions (5-fold, same folds as Phase 6b) - NO TEST LEAKAGE
+  Test Recall:     0.8234
+  Test Precision:  0.2855
+  Test Specificity:0.5195
+  Test NPV:        0.9266
+  Test F1:         0.4240
+
+BOOTSTRAP 95% CIs (1000 resamples):
+----------------------------------------------------------------------
+  recall      : 0.8237 [0.7993, 0.8457]
+  precision   : 0.2855 [0.2697, 0.3006]
+  f1          : 0.4240 [0.4048, 0.4420]
+  auroc       : 0.7746 [0.7587, 0.7898]
+  auprc       : 0.5385 [0.5104, 0.5651]
+  specificity : 0.5196 [0.5054, 0.5342]
+  npv         : 0.9267 [0.9161, 0.9363]
+
+REFERENCE METRICS AT THRESHOLD = 0.50:
+----------------------------------------------------------------------
+  recall      : 0.6622
+  auroc       : 0.7746
+  auprc       : 0.5384
+  precision   : 0.3791
+  f1          : 0.4821
+  accuracy    : 0.7310
+  brier       : 0.1834
+  specificity : 0.7471
+  npv         : 0.9046
+
+DCA:
+----------------------------------------------------------------------
+  Max net benefit: 0.1491 at threshold=0.05
+
+CALIBRATION:
+----------------------------------------------------------------------
+  Brier score: 0.1834

@@ -1,0 +1,71 @@
+======================================================================
+PHASE 6b: CNN-LSTM REPORT (RIGOROUS EVALUATION)
+======================================================================
+Feature window: 0-6h
+Outcome: ΔSOFA ≥ 2 at 6-18h
+Sequence: T=12 × C=40
+Device: mps
+Seed: 42, deterministic=True
+
+EVALUATION PROTOCOL:
+  Step 1: 5-fold CV (evaluated on SKF val fold)       [secondary]
+  Step 2: Ensemble of 5 fold models on test set       [secondary]
+  Step 3: Single model on 100% train → test set       [PRIMARY]
+
+  PRIMARY COMPARISON: Step 3 (single DL model) vs. tree model
+
+ARCHITECTURE:
+  Conv1D: [64, 32], kernel=2
+  LSTM: 128 units
+  Attention: 64 units
+  Dense: 32 units, dropout=0.3
+
+STEP 1 — TRUE CV METRICS (mean ± std across 5 folds):
+  recall      : 0.6428 ± 0.0338
+  auroc       : 0.7589 ± 0.0049
+  auprc       : 0.5109 ± 0.0092
+  precision   : 0.3594 ± 0.0165
+  f1          : 0.4602 ± 0.0046
+  accuracy    : 0.7147 ± 0.0188
+  brier       : 0.1907 ± 0.0064
+  specificity : 0.7314 ± 0.0309
+  npv         : 0.8979 ± 0.0047
+
+STEP 2 — ENSEMBLE TEST METRICS (5-model averaged):
+  recall      : 0.6748
+  auroc       : 0.7838
+  auprc       : 0.5534
+  precision   : 0.3775
+  f1          : 0.4842
+  accuracy    : 0.7281
+  brier       : 0.1836
+  specificity : 0.7405
+  npv         : 0.9071
+
+STEP 3 — SINGLE FINAL MODEL TEST METRICS [PRIMARY]:
+  recall      : 0.6622
+  auroc       : 0.7746
+  auprc       : 0.5384
+  precision   : 0.3791
+  f1          : 0.4821
+  accuracy    : 0.7310
+  brier       : 0.1834
+  specificity : 0.7471
+  npv         : 0.9046
+
+STEP 4 — COMPARISON (single DL vs. tree):
+  metric              tree          dl           Δ
+  recall            0.6667      0.6622     -0.0045
+  auroc             0.8013      0.7746     -0.0267
+  auprc             0.5708      0.5384     -0.0324
+  precision         0.3940      0.3791     -0.0150
+  f1                0.4953      0.4821     -0.0132
+  brier             0.1670      0.1834     +0.0164
+
+Per-fold CV details:
+  recall    auroc    auprc  precision       f1  accuracy    brier  specificity      npv  fold  best_epoch  best_val_auprc
+0.661367 0.764193 0.525062   0.353892 0.461070  0.707607 0.196079     0.718391 0.900953     0           4        0.526461
+0.635135 0.755165 0.515255   0.355585 0.455920  0.713319 0.186766     0.731554 0.895800     1           5        0.507453
+0.666137 0.764101 0.504104   0.347286 0.456551  0.700090 0.191942     0.708009 0.900920     2           7        0.513309
+0.664547 0.757165 0.504836   0.352000 0.460226  0.705201 0.196797     0.714683 0.901333     3           3        0.529393
+0.586645 0.753990 0.504995   0.388421 0.467384  0.747144 0.181749     0.784575 0.890572     4           3        0.535290
