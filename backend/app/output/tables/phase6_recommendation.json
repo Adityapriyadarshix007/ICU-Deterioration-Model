@@ -1,0 +1,18 @@
+{
+  "best_imputation": "zero",
+  "best_model": "lightgbm",
+  "best_mask_variant": "with_masks",
+  "best_recall": 0.65818759936407,
+  "best_recall_std": 0.010440322366107868,
+  "best_auroc": 0.7952357710062349,
+  "best_auprc": 0.5528827472557356,
+  "best_f1": 0.4913457929771722,
+  "n_features": 160,
+  "selection_metric": "auprc",
+  "mask_delta_recall": -0.007949125596184325,
+  "mask_delta_auroc": 0.0026817172469203454,
+  "mask_delta_auprc": 0.0038091928978277734,
+  "robustness": "Robust",
+  "sensitivity_auroc_range": 0.005361685214626433,
+  "sensitivity_recall_range": 0.01531531531531527
+}
