@@ -76,10 +76,10 @@ Fixed `RANDOM_STATE = 42` is defined in `backend/app/config.py`.
 
 | Table | File |
 |---|---|
-| 7 | `outputs/tables/cohort_summary.txt` |
-| 8 | `outputs/tables/phase5_missingness_vs_outcome.csv` |
+| 7 | `output/tables/cohort_summary.txt` |
+| 8 | `output/tables/phase5_missingness_vs_outcome.csv` |
 | 9 | `phase7_test_metrics_at_0.5.csv`, `phase6b_test_metrics_single.csv`, `phase6b_test_metrics_ensemble.csv` |
-| 10, 11 | `outputs/tables/interaction_results_all.csv` |
+| 10, 11 | `output/tables/interaction_results_all.csv` |
 | 12 | `phase6b_cv_summary.csv`, `phase6b_test_metrics_single.csv`, `phase6b_test_metrics_ensemble.csv` |
 | 13 | `phase7_bootstrap_cis.csv` |
 | 14 | `phase7_test_predictions.csv` (rebuilt), `phase7_threshold_tuning.csv` |
@@ -122,7 +122,7 @@ Key test-set metrics:
             ├── data_loader.py
             ├── preprocess/cohort.py
             ├── phase1.py … phase7c_plot_discrimination_bars.py
-            └── outputs/
+            └── output/
                 ├── environment_info.json
                 ├── tables/
                 ├── figures/
