@@ -1,0 +1,77 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Secrets / environment
+.env
+.env.local
+.env.*.local
+*.env
+*.secret
+credentials.json
+*.pem
+*.key
+*.crt
+
+# Raw data / databases — credentialed, MUST NOT be redistributed
+data/
+*.csv.gz
+*.db
+*.duckdb
+*.sqlite
+*.sqlite3
+mods.duckdb
+
+# Logs
+logs/
+*.log
+
+# Archives / old runs
+*_archive*/
+archive/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Temporary / coverage
+temp/
+tmp/
+*.tmp
+*.temp
+.coverage
+htmlcov/
+.tox/
+
+# Backup / corrupt files
+*.bak
+*.pkl.bak
+*.csv.bak
+*.pkl.joblib_corrupt
+*.pkl.corrupt
+Pasted *.textClipping
+
+# CatBoost training artifacts
+catboost_info/
+**/catboost_info/
