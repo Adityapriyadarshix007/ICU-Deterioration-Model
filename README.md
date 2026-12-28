@@ -62,7 +62,7 @@ Fixed `RANDOM_STATE = 42` is defined in `backend/app/config.py`.
 
 | Fig. | Script | Output |
 |---|---|---|
-| 1 | schematic — see `figures_schematic/` | `fig1_cnn_lstm_architecture.png` |
+| 1 | schematic — see `figures_schematic/` | `fig1_cnn_arch.png` |
 | 2 | `phase5_missingness_analysis.py` | `phase5_cramers_v_bar.png` |
 | 3 | `phase6.py` (`make_figures`) | `phase6_heatmap_auprc_with_masks.png` |
 | 4 | `phase7.py` (`make_calibration_figure`) | `phase7_calibration.png` |
