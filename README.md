@@ -125,7 +125,7 @@ Key test-set metrics:
     ├── LICENSE
     ├── README.md
     ├── requirements.txt                # optional root copy of backend/requirements.txt
-    ├── figures_schematic/              # Fig. 1 schematic + editable source
+    ├── figures_schematic/              # Fig. 1 schematic
     └── backend/
         ├── requirements.txt            # pinned
         ├── requirements.lock.txt       # full lock
