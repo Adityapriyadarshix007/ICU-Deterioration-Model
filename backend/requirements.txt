@@ -10,7 +10,7 @@ scikit-learn==1.6.1
 joblib==1.5.3
 
 # ---- Imputation + missingness ----
-pyampute==0.0.1
+pyampute==0.0.3
 
 # ---- Gradient boosting ----
 lightgbm==4.6.0
